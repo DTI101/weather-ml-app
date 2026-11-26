@@ -33,14 +33,14 @@ class TestUnit(unittest.TestCase):
 		test_input = np.array([269.686,1002,78,0,23,0,0,0,0]).reshape(1,-1)
 		class_result, _ = classify_weather(test_input)
 		self.assertIn(class_result, weather_classes)
-		self.assertEqual(class_result, 'clear')
+		self.assertEqual(class_result, weather_classes[0])
 		# Ensure that 'clear' class is returned
 		
 	def test_rainy_classification_output(self):
 		test_input = np.array([279.626,998,99,1,314,0.3,0,0,88]).reshape(1,-1)
 		class_result, _ = classify_weather(test_input) 
 		self.assertIn(class_result, weather_classes)
-		self.assertEqual(class_result, 'rainy')
+		self.assertEqual(class_result, weather_classes[6])
 		# Ensure that 'rainy' class is returned
 		
 
@@ -49,7 +49,7 @@ class TestUnit(unittest.TestCase):
 		test_input = np.array([289.47,1015,88,2,300,0,0,0,20]).reshape(1,-1)
 		class_result, _ = classify_weather(test_input) 
 		self.assertIn(class_result, weather_classes)
-		self.assertEqual(class_result, 'cloudy')
+		self.assertEqual(class_result, weather_classes[1])
 		# Ensure that 'cloudy' class is returned
 		
 if __name__ == '__main__':
